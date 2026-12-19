@@ -45,9 +45,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         // Endpoints públicos de autenticação
                         .requestMatchers("/api/auth/**").permitAll()
-                        // Consultas públicas (ver álbuns, pesquisa, notas e reviews)
+                        // Consultas públicas (ver álbuns, pesquisa, notas, reviews e perfis públicos)
                         .requestMatchers(HttpMethod.GET, "/api/albums/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/reviews/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/users/**").permitAll()
                         // Criação de reviews exige estar autenticado com JWT
                         .requestMatchers(HttpMethod.POST, "/api/reviews/**").authenticated()
                         // Qualquer outra rota precisa de autenticação
