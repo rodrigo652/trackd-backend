@@ -1,6 +1,9 @@
 package repository;
 
 import model.Review;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -13,6 +16,9 @@ import java.util.UUID;
 public interface ReviewRepository extends JpaRepository<Review, UUID> {
 
     List<Review> findBySpotifyAlbumId(String spotifyAlbumId);
+
+    @EntityGraph(attributePaths = {"user"})
+    Page<Review> findByUserUsername(String username, Pageable pageable);
 
     @Query("SELECT AVG(r.rating) FROM Review r WHERE r.spotifyAlbumId = :albumId")
     Double getAverageRatingBySpotifyAlbumId(@Param("albumId") String spotifyAlbumId);
